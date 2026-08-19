@@ -46,3 +46,15 @@ export const registrationSchema = z
     message: "Passwords do not match",
     path: ["confirmPassword"],
   });
+
+export const verifyOtpSchema = z.object({
+  email: z.string().nonempty("Email is required").email(),
+  otp: z
+    .string()
+    .nonempty("OTP is required")
+    .regex(/^\d{6}$/, "OTP must be a 6 digit code"),
+});
+
+export const resendOtpSchema = z.object({
+  email: z.string().nonempty("Email is required").email(),
+});

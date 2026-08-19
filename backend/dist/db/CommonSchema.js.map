@@ -1,0 +1,1 @@
+{"version":3,"file":"CommonSchema.js","sourceRoot":"","sources":["../../src/db/CommonSchema.ts"],"names":[],"mappings":";;;;;;AAAA,wDAAgC;AAEnB,QAAA,WAAW,GAAG,IAAI,kBAAQ,CAAC,MAAM,CAAC;IAE3C,IAAI,EAAC,MAAM;IACX,IAAI,EAAC,MAAM;IACX,IAAI,EAAC,MAAM;IACX,IAAI,EAAE,MAAM;IACZ,GAAG,EAAC,MAAM;CACb,EAAE;IACC,GAAG,EAAC,KAAK;CACZ,CAAC,CAAA"}

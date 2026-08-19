@@ -36,7 +36,17 @@ const UserSchema = new mongoose.Schema({
         enum: ["admin", "user"],
         default:"user"
 
-    }
+    },
+    isVerified: {
+        type: Boolean,
+        default: false,
+    },
+    otp: {
+        type: String,
+    },
+    otpExpiry: {
+        type: Date,
+    },
 }, {
     timestamps: true,
     autoIndex: true,

@@ -54,7 +54,7 @@ export default function RegisterForm() {
       }
 
       await axiosClient.post("/auth/register", formData);
-      router.push("/login");
+      router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
     } catch (err) {
       setServerError(getApiErrorMessage(err));
     } finally {

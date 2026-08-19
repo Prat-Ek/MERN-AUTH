@@ -67,4 +67,6 @@ export interface IAuthContext {
   login(credentials: CredentialType): Promise<void | IUserDetail>;
   logout(): Promise<void>;
   getLoggedInUser(): Promise<void | IUserDetail>;
+  verifyOtp(email: string, otp: string): Promise<void | IUserDetail>;
+  resendOtp(email: string): Promise<void>;
 }

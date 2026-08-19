@@ -6,6 +6,8 @@ const AuthContext = createContext<IAuthContext>({
   login: async () => {},
   logout: async () => {},
   getLoggedInUser: async () => {},
+  verifyOtp: async () => {},
+  resendOtp: async () => {},
 });
 
 export default AuthContext;

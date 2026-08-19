@@ -23,25 +23,60 @@ export default function AuthProvider({
     }
   }, []);
 
+  const storeTokens = (
+    accessToken: string,
+    refreshToken: string,
+    rememberMe = false,
+  ) => {
+    const secure =
+      typeof window !== "undefined" && window.location.protocol === "https:";
+    Cookies.set(ACCESS_COOKIE, accessToken, {
+      secure,
+      sameSite: "Lax",
+      ...(rememberMe ? { expires: 30 } : {}),
+    });
+    Cookies.set(REFRESH_COOKIE, refreshToken, {
+      secure,
+      sameSite: "Lax",
+      expires: 7,
+    });
+  };
+
   const userLogin = async (
     credentials: CredentialType,
   ): Promise<void | IUserDetail> => {
     try {
       const loginResponse = await axiosClient.post("/auth/login", credentials);
       const { accessToken, refreshToken } = loginResponse.data.data;
-      const secure =
-        typeof window !== "undefined" && window.location.protocol === "https:";
-      Cookies.set(ACCESS_COOKIE, accessToken, {
-        secure,
-        sameSite: "Lax",
-        ...(credentials.rememberMe ? { expires: 30 } : {}),
-      });
-      Cookies.set(REFRESH_COOKIE, refreshToken, {
-        secure,
-        sameSite: "Lax",
-        expires: 7,
-      });
+      storeTokens(accessToken, refreshToken, credentials.rememberMe);
       return await getLoggedInUser();
+    } catch (exception) {
+      console.log(exception);
+      throw exception;
+    }
+  };
+
+  const verifyOtp = async (
+    email: string,
+    otp: string,
+  ): Promise<void | IUserDetail> => {
+    try {
+      const verifyResponse = await axiosClient.post("/auth/verify-otp", {
+        email,
+        otp,
+      });
+      const { accessToken, refreshToken } = verifyResponse.data.data;
+      storeTokens(accessToken, refreshToken);
+      return await getLoggedInUser();
+    } catch (exception) {
+      console.log(exception);
+      throw exception;
+    }
+  };
+
+  const resendOtp = async (email: string): Promise<void> => {
+    try {
+      await axiosClient.post("/auth/resend-otp", { email });
     } catch (exception) {
       console.log(exception);
       throw exception;
@@ -67,6 +102,8 @@ export default function AuthProvider({
         login: userLogin,
         logout: userLogout,
         getLoggedInUser,
+        verifyOtp,
+        resendOtp,
       }}
     >
       {children}
